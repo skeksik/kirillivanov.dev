@@ -38,6 +38,8 @@
 - `pnpm` isn't bundled with Node 26 (no corepack); it was installed globally with `npm i -g pnpm@12`.
 - The Inter font is downloaded from Google at build time by Astro's fonts API and then self-hosted, so the build
   needs network access.
+- Astro's CSP doesn't hash `<script is:inline>`, so inline scripts are blocked. The theme toggle lives in
+  `public/theme.js` instead (ADR 0004).
 - GitHub Pages can't send headers. CSP is the meta tag Astro generates; it hashes every inline style, so inline
   `style=""` attributes will be blocked. Use classes.
 

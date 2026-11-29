@@ -10,7 +10,6 @@ export interface ContactCopy {
   githubLabel: string;
   languages: string;
   cvHeading: string;
-  cvText: string;
   cvEnglish: string;
   cvSwedish: string;
   pdf: string;
@@ -30,7 +29,6 @@ export const contactPage: Record<Lang, ContactCopy> = {
     languages:
       "I'm based in Stockholm and work remotely or on site. I work in English, and in Swedish with clients in Sweden. Russian and Ukrainian are my native languages.",
     cvHeading: "CV",
-    cvText: "My CV as a PDF:",
     cvEnglish: "English",
     cvSwedish: "Swedish",
     pdf: "PDF",
@@ -48,7 +46,6 @@ export const contactPage: Record<Lang, ContactCopy> = {
     languages:
       "Jag finns i Stockholm och arbetar på distans eller på plats. Med svenska kunder arbetar jag på svenska, annars på engelska. Ryska och ukrainska är mina modersmål.",
     cvHeading: "CV",
-    cvText: "Mitt CV som PDF:",
     cvEnglish: "Engelska",
     cvSwedish: "Svenska",
     pdf: "PDF",

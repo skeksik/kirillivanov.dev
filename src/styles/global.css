@@ -16,7 +16,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #121316;
     --surface: #1a1c20;
     --text: #ececef;
@@ -27,6 +27,23 @@
     --border: #2c2f36;
     --tag-bg: #24272d;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121316;
+  --surface: #1a1c20;
+  --text: #ececef;
+  --muted: #a8a8b3;
+  --accent: #5ec9b3;
+  --accent-contrast: #0b1512;
+  --logo-cursor: #0d6656;
+  --border: #2c2f36;
+  --tag-bg: #24272d;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
