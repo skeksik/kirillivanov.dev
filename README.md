@@ -23,8 +23,7 @@ also has to be quick and accessible, because a slow or broken portfolio site cou
 ## Results
 - Lighthouse 100 in performance, accessibility, best practices and SEO on all pages, mobile and desktop
   (Lighthouse 13.6, local production build). Mobile LCP 0.6 s, CLS 0.
-- No JavaScript shipped to the browser. Pages weigh a few KB of HTML and CSS plus one optimised photo
-  (AVIF/WebP, 5–50 KB depending on screen size).
+- No JavaScript shipped to the browser. Pages weigh a few KB of HTML and CSS plus a small inline SVG logo.
 - No cookies, no analytics, so no cookie banner.
 
 ## Architecture
@@ -71,4 +70,4 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
 
 ## License
-Code: MIT, see `LICENSE`. The text, photo and CVs are mine and not covered by the licence.
+Code: MIT, see `LICENSE`. The text, logo and CVs are mine and not covered by the licence.

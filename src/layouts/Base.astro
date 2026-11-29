@@ -3,7 +3,7 @@ import { Font, getImage } from "astro:assets";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { routes, languages, defaultLang, type Lang, type PageKey } from "../i18n/routes";
-import ogSource from "../assets/photo-square.jpg";
+import ogSource from "../assets/og.png";
 import "../styles/global.css";
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
 const { lang, page, title, description, noindex = false } = Astro.props;
 const site = Astro.site ?? new URL("https://kirillivanov.dev");
 const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = await getImage({ src: ogSource, width: 800, height: 800, format: "jpg" });
+const ogImage = await getImage({ src: ogSource, width: 1200, height: 630, format: "png" });
 const ogImageUrl = new URL(ogImage.src, site).href;
 const ogLocale = { en: "en_US", sv: "sv_SE" }[lang];
 ---
@@ -48,10 +48,10 @@ const ogLocale = { en: "en_US", sv: "sv_SE" }[lang];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:width" content="800" />
-    <meta property="og:image:height" content="800" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={ogLocale} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
