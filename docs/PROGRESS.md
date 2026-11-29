@@ -28,7 +28,9 @@
 
 ## Gotchas
 - The browser pane only opens localhost servers listed in a `launch.json` at the session's root folder.
-- `photo.webp` is the source; the `<Picture>` falls back to JPG (a WebP source would otherwise fall back to huge PNGs).
+- No photo on the site (Kirill, 2026-11-29); it stays on LinkedIn, Upwork and the CVs. The KI mark in
+  `LogoMark.astro` replaces it and takes its colours from the theme. `src/assets/og.png` is the link preview; its
+  source files are in `Freelance/assets/logo/`.
 - Renaming the default branch doesn't update the `github-pages` environment's deployment branch policy; it had to be
   changed by hand, or the deploy job is refused.
 - The `dependency-review` CI job needs the repo's dependency graph. It was off here (403 Forbidden); turning on

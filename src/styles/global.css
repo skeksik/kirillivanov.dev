@@ -6,6 +6,7 @@
   --muted: #52525c;
   --accent: #0d6656;
   --accent-contrast: #ffffff;
+  --logo-cursor: #7fe0cb;
   --border: #e2e0da;
   --tag-bg: #eeece7;
   --radius: 0.75rem;
@@ -22,6 +23,7 @@
     --muted: #a8a8b3;
     --accent: #5ec9b3;
     --accent-contrast: #0b1512;
+    --logo-cursor: #0d6656;
     --border: #2c2f36;
     --tag-bg: #24272d;
   }

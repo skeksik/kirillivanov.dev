@@ -1,0 +1,20 @@
+---
+// The KI mark: K drawn as "|" and "<", I as a text cursor. Colours follow the theme.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["logo-mark", className]} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"></rect>
+  <g fill="none" stroke-linecap="round">
+    <path
+      d="M16 17v30M38 17 25 32l13 15"
+      stroke="var(--accent-contrast)"
+      stroke-width="6"
+      stroke-linejoin="round"
+    ></path>
+    <path d="M48 18v28M44 17h8M44 47h8" stroke="var(--logo-cursor)" stroke-width="4"></path>
+  </g>
+</svg>

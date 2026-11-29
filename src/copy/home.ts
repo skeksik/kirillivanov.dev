@@ -6,7 +6,6 @@ export interface HomeCopy {
   eyebrow: string;
   heading: string;
   lead: string;
-  photoAlt: string;
   ctaWork: string;
   ctaContact: string;
   servicesHeading: string;
@@ -25,7 +24,6 @@ export const home: Record<Lang, HomeCopy> = {
     eyebrow: "Kirill Ivanov, software developer in Stockholm",
     heading: "AI integration and automation for small businesses",
     lead: "I connect language models to your documents, data and tools: chatbots that answer from your own files, workflows that take repetitive admin off your desk, and integrations between the systems you already use. Everything is delivered tested and deployed, in the cloud or on your own hardware so the data never leaves your servers.",
-    photoAlt: "Portrait of Kirill Ivanov",
     ctaWork: "See my work",
     ctaContact: "Get in touch",
     servicesHeading: "What I can help with",
@@ -60,7 +58,6 @@ export const home: Record<Lang, HomeCopy> = {
     eyebrow: "Kirill Ivanov, mjukvaruutvecklare i Stockholm",
     heading: "AI-integration och automatisering för småföretag",
     lead: "Jag kopplar ihop språkmodeller med era dokument, er data och era verktyg: chattbottar som svarar utifrån era egna filer, arbetsflöden som tar bort repetitiv administration och integrationer mellan systemen ni redan använder. Allt levereras testat och driftsatt, i molnet eller på er egen hårdvara så att datan aldrig lämnar era servrar.",
-    photoAlt: "Porträtt av Kirill Ivanov",
     ctaWork: "Se mina projekt",
     ctaContact: "Hör av dig",
     servicesHeading: "Det här kan jag hjälpa till med",

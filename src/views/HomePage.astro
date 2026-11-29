@@ -1,7 +1,6 @@
 ---
-import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import photo from "../assets/photo.webp";
+import LogoMark from "../components/LogoMark.astro";
 import { home } from "../copy/home";
 import { pathFor, type Lang } from "../i18n/routes";
 
@@ -29,18 +28,8 @@ const t = home[lang];
           </a>
         </div>
       </div>
-      <div class="hero-photo-wrap">
-        <Picture
-          class="hero-photo"
-          src={photo}
-          alt={t.photoAlt}
-          widths={[280, 420, 560, 840]}
-          sizes="(min-width: 56rem) 20rem, 8.5rem"
-          formats={["avif", "webp"]}
-          fallbackFormat="jpg"
-          loading="eager"
-          fetchpriority="high"
-        />
+      <div class="hero-logo-wrap">
+        <LogoMark class="hero-logo" />
       </div>
     </div>
   </section>
@@ -80,20 +69,8 @@ const t = home[lang];
     align-items: center;
   }
 
-  .hero-text {
-    order: 2;
-  }
-
-  .hero-photo-wrap {
-    order: 1;
-  }
-
-  .hero-photo-wrap :global(.hero-photo) {
-    width: 8.5rem;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
+  .hero-logo-wrap {
+    display: none;
   }
 
   @media (min-width: 56rem) {
@@ -102,16 +79,14 @@ const t = home[lang];
       gap: 4rem;
     }
 
-    .hero-text {
-      order: 1;
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
     }
 
-    .hero-photo-wrap {
-      order: 2;
-    }
-
-    .hero-photo-wrap :global(.hero-photo) {
-      width: 20rem;
+    .hero-logo-wrap :global(.hero-logo) {
+      width: 14rem;
+      height: 14rem;
     }
   }
 
