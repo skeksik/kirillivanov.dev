@@ -1,0 +1,136 @@
+---
+import { languageNames, otherLang, pathFor, type Lang, type PageKey } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  page: PageKey | null;
+}
+
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const alt = otherLang(lang);
+const navItems: { key: PageKey; label: string }[] = [
+  { key: "work", label: t.nav.work },
+  { key: "ai", label: t.nav.ai },
+  { key: "contact", label: t.nav.contact },
+];
+---
+
+<a class="skip-link" href="#main">
+  {t.skipLink}
+</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a
+      class="brand"
+      href={pathFor("home", lang)}
+      aria-current={page === "home" ? "page" : undefined}
+    >
+      <span class="brand-name">{t.siteTitle}</span>
+      <span class="brand-role">{t.role}</span>
+    </a>
+    <nav aria-label={t.navLabel}>
+      <ul class="nav-list">
+        {navItems.map((item) => (
+          <li>
+            <a href={pathFor(item.key, lang)} aria-current={page === item.key ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li class="lang-item">
+          <a
+            href={pathFor(page ?? "home", alt)}
+            hreflang={alt}
+            lang={alt}
+            aria-label={t.languageSwitchLabel}
+          >
+            {languageNames[alt]}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 10;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    padding: 0.6rem 1rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+    font-weight: 600;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+
+  .brand-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .brand-role {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-list a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .nav-list a:hover,
+  .nav-list a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  .lang-item a {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.9rem;
+  }
+</style>

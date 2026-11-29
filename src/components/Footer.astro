@@ -1,0 +1,75 @@
+---
+import type { Lang } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import { contact } from "../copy/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      <strong>Kirill Ivanov</strong>
+      <br />
+      {t.footer.location}
+    </p>
+    <ul class="footer-links">
+      <li>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </li>
+      <li>
+        <a href={contact.linkedin}>LinkedIn</a>
+      </li>
+      <li>
+        <a href={contact.github}>GitHub</a>
+      </li>
+      <li>
+        <a href={contact.siteRepo}>{t.footer.source}</a>
+      </li>
+    </ul>
+    <p class="copyright">&copy; {year} Kirill Ivanov</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 2rem;
+  }
+
+  .footer-inner p {
+    margin: 0;
+  }
+
+  .footer-inner strong {
+    color: var(--text);
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .copyright {
+    flex-basis: 100%;
+  }
+</style>

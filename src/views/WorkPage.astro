@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { work } from "../copy/work";
+import type { Lang } from "../i18n/routes";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = work[lang];
+---
+
+<Base lang={lang} page="work" title={t.title} description={t.description}>
+  <section class="section">
+    <div class="container">
+      <h1>{t.heading}</h1>
+      <p class="lead">{t.intro}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="projects-heading">
+    <div class="container">
+      <h2 id="projects-heading" class="visually-hidden">
+        {t.projectsHeading}
+      </h2>
+      <ul class="grid projects">
+        {t.projects.map((p) => (
+          <li>
+            <ProjectCard project={p} tagsLabel={t.tagsLabel} linkLabel={t.sourceLink} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="coming-heading">
+    <div class="container">
+      <h2 id="coming-heading">{t.comingHeading}</h2>
+      <p class="prose muted">{t.comingIntro}</p>
+      <ul class="grid">
+        {t.coming.map((p) => (
+          <li>
+            <ProjectCard project={p} tagsLabel={t.tagsLabel} badge={t.comingBadge} upcoming />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .projects {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  }
+
+  .grid > li {
+    display: flex;
+  }
+
+  .muted {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+</style>

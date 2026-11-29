@@ -1,0 +1,127 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import photo from "../assets/photo.webp";
+import { home } from "../copy/home";
+import { pathFor, type Lang } from "../i18n/routes";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = home[lang];
+---
+
+<Base lang={lang} page="home" title={t.title} description={t.description}>
+  <section class="section hero" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1 id="hero-heading">{t.heading}</h1>
+        <p class="lead">{t.lead}</p>
+        <div class="actions">
+          <a class="button button--primary" href={pathFor("work", lang)}>
+            {t.ctaWork}
+          </a>
+          <a class="button button--secondary" href={pathFor("contact", lang)}>
+            {t.ctaContact}
+          </a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <Picture
+          class="hero-photo"
+          src={photo}
+          alt={t.photoAlt}
+          widths={[280, 420, 560, 840]}
+          sizes="(min-width: 56rem) 20rem, 8.5rem"
+          formats={["avif", "webp"]}
+          fallbackFormat="jpg"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-heading">
+    <div class="container">
+      <h2 id="services-heading">{t.servicesHeading}</h2>
+      <ul class="grid">
+        {t.services.map((s) => (
+          <li class="card">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="also">{t.alsoText}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-heading">
+    <div class="container prose">
+      <h2 id="about-heading">{t.aboutHeading}</h2>
+      {t.about.map((p) => (
+        <p>{p}</p>
+      ))}
+      <p>
+        <a href={pathFor("ai", lang)}>{t.aboutLink}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero-text {
+    order: 2;
+  }
+
+  .hero-photo-wrap {
+    order: 1;
+  }
+
+  .hero-photo-wrap :global(.hero-photo) {
+    width: 8.5rem;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  @media (min-width: 56rem) {
+    .hero-grid {
+      grid-template-columns: 1fr 20rem;
+      gap: 4rem;
+    }
+
+    .hero-text {
+      order: 1;
+    }
+
+    .hero-photo-wrap {
+      order: 2;
+    }
+
+    .hero-photo-wrap :global(.hero-photo) {
+      width: 20rem;
+    }
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .also {
+    margin: 1.5rem 0 0;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { pathFor } from "../i18n/routes";
+---
+
+<Base
+  lang="en"
+  page={null}
+  title="Page not found: Kirill Ivanov"
+  description="This page does not exist."
+  noindex
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>Page not found</h1>
+      <p class="lead">The page you are looking for does not exist or has moved.</p>
+      <p>
+        <a href={pathFor("home", "en")}>Go to the home page</a>
+      </p>
+      <div lang="sv" class="sv">
+        <h2>Sidan finns inte</h2>
+        <p>Sidan du letar efter finns inte eller har flyttats.</p>
+        <p>
+          <a href={pathFor("home", "sv")}>Till startsidan</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sv {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import Base from "../layouts/Base.astro";
+import { contactPage } from "../copy/contact";
+import { contact, cvFiles } from "../copy/site";
+import type { Lang } from "../i18n/routes";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = contactPage[lang];
+const links = [
+  { label: t.emailLabel, href: `mailto:${contact.email}`, text: contact.email },
+  {
+    label: t.linkedinLabel,
+    href: contact.linkedin,
+    text: "linkedin.com/in/kirill-ivanov-6a073b272",
+  },
+  { label: t.githubLabel, href: contact.github, text: "github.com/skeksik" },
+];
+---
+
+<Base lang={lang} page="contact" title={t.title} description={t.description}>
+  <section class="section">
+    <div class="container prose">
+      <h1>{t.heading}</h1>
+      <p class="lead">{t.intro}</p>
+      <dl class="contact-list">
+        {links.map((l) => (
+          <div>
+            <dt>{l.label}</dt>
+            <dd>
+              <a href={l.href}>{l.text}</a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p>{t.languages}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cv-heading">
+    <div class="container prose">
+      <h2 id="cv-heading">{t.cvHeading}</h2>
+      <p>{t.cvText}</p>
+      <ul class="cv-list">
+        <li>
+          <a href={cvFiles.en} hreflang="en" download>
+            {t.cvEnglish} ({t.pdf})
+          </a>
+        </li>
+        <li>
+          <a href={cvFiles.sv} hreflang="sv" download>
+            {t.cvSwedish} ({t.pdf})
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-list {
+    margin: 2rem 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .contact-list div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .contact-list dt {
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .contact-list dd {
+    margin: 0;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 30rem) {
+    .contact-list div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  .cv-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-weight: 600;
+  }
+</style>

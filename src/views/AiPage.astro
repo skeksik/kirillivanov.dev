@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import { ai } from "../copy/ai";
+import { pathFor, type Lang } from "../i18n/routes";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ai[lang];
+---
+
+<Base lang={lang} page="ai" title={t.title} description={t.description}>
+  <section class="section">
+    <div class="container prose">
+      <h1>{t.heading}</h1>
+      {t.intro.map((p) => (
+        <p class="lead">{p}</p>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-heading">
+    <div class="container">
+      <h2 id="steps-heading">{t.stepsHeading}</h2>
+      <ol class="steps">
+        {t.steps.map((s) => (
+          <li class="card">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="data-heading">
+    <div class="container prose">
+      <h2 id="data-heading">{t.dataHeading}</h2>
+      <ul class="data-list">
+        {t.data.map((d) => (
+          <li>{d}</li>
+        ))}
+      </ul>
+      <p class="closing">
+        {t.closing}
+        <a href={pathFor("contact", lang)}>{t.closingLink}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .steps li {
+    counter-increment: step;
+  }
+
+  .steps h3::before {
+    content: counter(step) ". ";
+    color: var(--accent);
+  }
+
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .data-list {
+    padding-left: 1.2rem;
+    margin: 0 0 2rem;
+  }
+
+  .data-list li + li {
+    margin-top: 0.5rem;
+  }
+
+  .closing {
+    font-weight: 600;
+  }
+</style>

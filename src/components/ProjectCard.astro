@@ -1,0 +1,89 @@
+---
+import type { Project } from "../copy/work";
+
+interface Props {
+  project: Project;
+  tagsLabel: string;
+  linkLabel?: string;
+  badge?: string;
+  upcoming?: boolean;
+}
+
+const { project, tagsLabel, linkLabel, badge, upcoming = false } = Astro.props;
+---
+
+<article class:list={["card", "project", { upcoming }]}>
+  {badge && <p class="badge">{badge}</p>}
+  <h3>{project.name}</h3>
+  {project.status && <p class="status">{project.status}</p>}
+  <p class="summary">{project.summary}</p>
+  {project.points.length > 0 && (
+    <ul class="points">
+      {project.points.map((point) => (
+        <li>{point}</li>
+      ))}
+    </ul>
+  )}
+  <ul class="tags" aria-label={tagsLabel}>
+    {project.tags.map((tag) => (
+      <li>{tag}</li>
+    ))}
+  </ul>
+  {project.repo && linkLabel && (
+    <p class="repo">
+      <a href={project.repo}>
+        {linkLabel}
+        <span class="visually-hidden">: {project.name}</span>
+      </a>
+    </p>
+  )}
+</article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .upcoming {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .badge {
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .status {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .summary {
+    margin-bottom: 0.75rem;
+  }
+
+  .points {
+    padding-left: 1.2rem;
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+  }
+
+  .points li + li {
+    margin-top: 0.35rem;
+  }
+
+  .repo {
+    margin: auto 0 0;
+    padding-top: 1.25rem;
+    font-weight: 600;
+  }
+</style>
