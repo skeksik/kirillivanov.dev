@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import LogoMark from "../components/LogoMark.astro";
 import { home } from "../copy/home";
 import { pathFor, type Lang } from "../i18n/routes";
 
@@ -14,7 +13,7 @@ const t = home[lang];
 
 <Base lang={lang} page="home" title={t.title} description={t.description}>
   <section class="section hero" aria-labelledby="hero-heading">
-    <div class="container hero-grid">
+    <div class="container">
       <div class="hero-text">
         <p class="eyebrow">{t.eyebrow}</p>
         <h1 id="hero-heading">{t.heading}</h1>
@@ -27,9 +26,6 @@ const t = home[lang];
             {t.ctaContact}
           </a>
         </div>
-      </div>
-      <div class="hero-logo-wrap">
-        <LogoMark class="hero-logo" />
       </div>
     </div>
   </section>
@@ -63,31 +59,8 @@ const t = home[lang];
 </Base>
 
 <style>
-  .hero-grid {
-    display: grid;
-    gap: 2rem;
-    align-items: center;
-  }
-
-  .hero-logo-wrap {
-    display: none;
-  }
-
-  @media (min-width: 56rem) {
-    .hero-grid {
-      grid-template-columns: 1fr 20rem;
-      gap: 4rem;
-    }
-
-    .hero-logo-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-logo-wrap :global(.hero-logo) {
-      width: 14rem;
-      height: 14rem;
-    }
+  .hero-text {
+    max-width: 46rem;
   }
 
   .card p {
