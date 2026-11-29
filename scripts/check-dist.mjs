@@ -52,6 +52,10 @@ for (const file of pages) {
     .replace(/<style[\s\S]*?<\/style>/g, "")
     .replace(/<script[\s\S]*?<\/script>/g, "");
   if (emoji.test(text)) fail("contains emoji");
+  const body = text.replace(/[\s\S]*<body[^>]*>/, "");
+  for (const [glued] of body.matchAll(/[^\s>]{1,20}<a\s|<\/a>[\p{L}\p{N}]{1,20}/gu)) {
+    fail(`text runs into a link without a space: ${glued}`);
+  }
 
   for (const [, url] of html.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)) {
     if (url.startsWith("//")) continue;
