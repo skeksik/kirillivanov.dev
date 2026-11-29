@@ -5,7 +5,7 @@
 - State: live at https://kirillivanov.dev since 2026-11-29. Explain-back and Kirill's read of the Swedish copy are open.
 
 ## Next
-1. Kirill reviews Dependabot PR 1 (gitleaks-action v2 to v3) and the next Dependabot PRs.
+1. Kirill reviews the next Dependabot PRs.
 2. Kirill reads the Swedish copy once and fixes anything that sounds off.
 3. When P1 ships: turn its "coming soon" card into a real card, and consider a case-study page per project (M2).
 
@@ -15,6 +15,8 @@
 - 2026-11-29 — Went live with Kirill's OK: default branch renamed `master` to `main`, Pages switched to the Actions
   source, the `github-pages` environment's branch policy changed from `master` to `main`. CI and Deploy green.
   CVs published without the phone number (Kirill's choice).
+- 2026-11-29 — Missing space before the contact link on the AI page fixed; check-dist now fails on text that runs
+  into a link. Dependabot PR 1 (gitleaks-action v3) merged with Kirill's OK.
 
 ## Checks (2026-11-29)
 - Lighthouse 13.6, all six content pages, mobile and desktop: 100 / 100 / 100 / 100 (performance, accessibility,
@@ -29,6 +31,8 @@
 - `photo.webp` is the source; the `<Picture>` falls back to JPG (a WebP source would otherwise fall back to huge PNGs).
 - Renaming the default branch doesn't update the `github-pages` environment's deployment branch policy; it had to be
   changed by hand, or the deploy job is refused.
+- The `dependency-review` CI job needs the repo's dependency graph. It was off here (403 Forbidden); turning on
+  Dependabot alerts enabled it.
 - `pnpm` isn't bundled with Node 26 (no corepack); it was installed globally with `npm i -g pnpm@12`.
 - The Inter font is downloaded from Google at build time by Astro's fonts API and then self-hosted, so the build
   needs network access.
