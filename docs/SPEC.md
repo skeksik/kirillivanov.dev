@@ -37,7 +37,7 @@ with AI, and make contact easy, in English first and Swedish second.
 - [x] AC6: Contact shows `kirill@kirillivanov.dev`, LinkedIn and GitHub, and links both CV PDFs.
 - [x] AC7: Lighthouse 95+ for performance, accessibility, best practices and SEO, mobile and desktop.
   (check: manual Lighthouse runs, results in `docs/PROGRESS.md`)
-- [ ] AC8: Live at https://kirillivanov.dev over HTTPS with both languages, deployed by Actions; CI green.
+- [x] AC8: Live at https://kirillivanov.dev over HTTPS with both languages, deployed by Actions; CI green.
 
 ## Milestones
 | # | Slice | Done when |
